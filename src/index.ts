@@ -104,6 +104,9 @@ export type {
   // Analysis and speech
   AnalysisPlan,
   SpeechConfig,
+  SpeechVad,
+  NoiseCancellation,
+  NoiseCancellationMode,
   RecordingConsent,
 
   // Assistants
@@ -131,6 +134,7 @@ export type {
   TransientAssistant,
   OutboundCallParams,
   OutboundCallResponse,
+  CallRecordingDeleteResponse,
 
   // Call Control
   ControlCommandType,
@@ -270,6 +274,8 @@ export type {
   WebhookCustomer,
   WebhookBasePayload,
   AssistantRequestPayload,
+  AssistantRequestResponse,
+  AssistantConfigOverride,
   StatusUpdatePayload,
   ToolCallsPayload,
   EndOfCallReportPayload,

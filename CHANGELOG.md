@@ -4,6 +4,26 @@ All notable changes to this package are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-09
+
+### Added
+
+- `speech_config.noise_cancellation` (`NoiseCancellation`), for VoiceDock Noise Cancelling (beta): cleans the caller's audio before the assistant hears it, on pipeline and speech-to-speech assistants. `mode` is `"voice_focus"` (the default), `"voice_focus_light"`, `"noise_only"` or `"light"` (`NoiseCancellationMode`), `strength` runs from 0 to 1. Off unless you set `enabled: true`. See https://doc.voicedock.ai/docs/features/noise-cancelling.
+- `speech_config.vad` (`SpeechVad`), the voice activity detection of a pipeline assistant: `activation_threshold`, `min_speech_duration`, `min_silence_duration`, the `detector` (`"auto"`, `"standard"` or `"noise_cancelling"`) and its fine-tuning under `noise_cancelling`.
+- `fallback_destination` on `PhoneNumber` and `PhoneNumberUpdateParams`: the number a call is forwarded to when the assistant cannot take it. Pass `null` to `numbers.update()` to turn it off.
+- `AssistantRequestResponse` and `AssistantConfigOverride`, the answer your server may give to an `assistant-request` webhook, including `destination` to forward the call to a person instead of starting an assistant.
+- `calls.deleteRecording()`, to permanently delete the recording of one call. The transcript, summary and analysis results stay. Returns `CallRecordingDeleteResponse`.
+- On `llm_config.delegation` (`LLMDelegation`), for GPT-Live assistants: `mode` (`"responses"` or `"client"`), `reasoning_effort`, `service_tier`, `verbosity`, `parallel_tool_calls` and `max_output_tokens`.
+- Seventeen GPT-Live voices in `OpenAILiveVoice`: `quartz`, `ripple`, `willow`, `gleam`, `meridian`, `bossa`, `tempo`, `delta`, `nuri`, `juni`, `flitz`, `brise`, `sillage`, `nira`, `harema`, `shida` and `noeul`.
+
+### Changed
+
+- Model names are plain strings, so the models added to the platform since 2.5.0 need no type change: `gpt-live-1.1`, `gemini-4-live`, `gemini-3.8-flash`, the GPT-6 models, `scribe_v3_live` and the Gemini 3.8 Flash voices (`gemini-3.8-flash-tts`, `gemini-3.8-flash-lite-tts`).
+
+### Deprecated
+
+- `"voicedock"` in `TTSProvider`. The VoiceDock voice (beta) has been discontinued on the platform; choose another voice, or a model that speaks for itself. The value will be removed from the type in the next major version.
+
 ## [2.5.0] - 2026-10-22
 
 ### Added

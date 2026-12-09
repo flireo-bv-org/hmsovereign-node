@@ -58,6 +58,10 @@ export const LLM_PROVIDERS = [...TEXT_LLM_PROVIDERS, ...REALTIME_LLM_PROVIDERS] 
 export type LLMProvider = (typeof LLM_PROVIDERS)[number];
 
 /** Text-to-speech providers (catalog section `tts`). */
+/**
+ * `"voicedock"` is deprecated: the VoiceDock voice (beta) has been discontinued on the platform.
+ * It stays in the list until the next major version.
+ */
 export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "voicedock"] as const;
 
 export type TTSProvider = (typeof TTS_PROVIDERS)[number];
@@ -131,7 +135,30 @@ export const XAI_REALTIME_VOICES = [
 export type XAIRealtimeVoice = (typeof XAI_REALTIME_VOICES)[number];
 
 /** Speech-to-speech voices of OpenAI GPT-Live (`llm_config.provider: "openai_live"`). */
-export const OPENAI_LIVE_VOICES = ["marin", "beacon", "cinder", "stone", "vesper"] as const;
+export const OPENAI_LIVE_VOICES = [
+  "marin",
+  "beacon",
+  "cinder",
+  "stone",
+  "vesper",
+  "quartz",
+  "ripple",
+  "willow",
+  "gleam",
+  "meridian",
+  "bossa",
+  "tempo",
+  "delta",
+  "nuri",
+  "juni",
+  "flitz",
+  "brise",
+  "sillage",
+  "nira",
+  "harema",
+  "shida",
+  "noeul",
+] as const;
 
 export type OpenAILiveVoice = (typeof OPENAI_LIVE_VOICES)[number];
 
@@ -238,13 +265,46 @@ export interface McpToolDefinition {
 
 /** Backend model of an `openai_live` assistant. */
 export interface LLMDelegation {
-  /** Backend model for reasoning and tool calls, e.g. "gpt-5.6-luna" */
+  /**
+   * Who runs the backend model. `"responses"` (the default): OpenAI runs it inside the
+   * GPT-Live session. `"client"`: VoiceDock runs it on the same key and endpoint, executes
+   * the assistant's tools itself and hands the answer back to the voice model.
+   */
+  mode?: "responses" | "client";
+  /** Backend model for reasoning and tool calls, e.g. "gpt-6-luna" (the default) */
   model?: string;
   /**
    * Instructions for the backend model only. When omitted, it receives the same
    * system prompt as the voice model.
    */
   instructions?: string;
+  /**
+   * How long the backend model thinks before it answers or calls a tool (default `"low"`).
+   * Every second of thinking is a second of silence on the phone. Some backend models
+   * do not accept `"none"`.
+   */
+  reasoning_effort?: "none" | "low" | "medium" | "high";
+  /**
+   * OpenAI processing tier for the backend model: `"auto"` uses the setting of the OpenAI
+   * project, `"default"` the standard tier. When omitted, OpenAI's own default applies.
+   */
+  service_tier?: "auto" | "default";
+  /**
+   * How much text the backend model writes back to the voice model. `"low"` keeps
+   * hand-offs short. When omitted, OpenAI's own default applies.
+   */
+  verbosity?: "low" | "medium" | "high";
+  /**
+   * Whether the backend model may call several tools at once. Set `false` to have it call
+   * tools one after the other. When omitted, parallel calls are allowed.
+   */
+  parallel_tool_calls?: boolean;
+  /**
+   * Upper bound on the tokens one backend response may generate, reasoning included
+   * (256-32768). Set too low, a response stops before the tool call. When omitted,
+   * OpenAI's own limit applies.
+   */
+  max_output_tokens?: number;
 }
 
 /** Turn detection of an `elevenlabs_realtime` assistant. */
@@ -320,6 +380,17 @@ export interface SpeechConfig {
     /** Seconds before resuming after an interruption that was not speech, 0.2-5 (default 1.5). `null` turns this off. */
     false_interruption_timeout?: number | null;
   };
+  /**
+   * Pipeline assistants only: voice activity detection, which decides what counts as the
+   * caller speaking. Turn ends, interruptions and silence handling all rest on it.
+   */
+  vad?: SpeechVad;
+  /**
+   * Beta. VoiceDock Noise Cancelling cleans the caller's audio before the assistant hears it.
+   * Works on pipeline and speech-to-speech assistants; call recordings keep the original audio.
+   * Off unless you switch it on.
+   */
+  noise_cancellation?: NoiseCancellation;
   /** Pipeline assistants only: literal replacements applied before text is spoken, at most 50 */
   pronunciation?: Array<{ from: string; to: string }>;
   /** Ambient sound played under the call */
@@ -353,6 +424,57 @@ export interface SpeechConfig {
    * Works on pipeline and speech-to-speech assistants.
    */
   end_call_phrases?: string[] | null;
+}
+
+/** The modes of VoiceDock Noise Cancelling (`speech_config.noise_cancellation.mode`). */
+export const NOISE_CANCELLATION_MODES = ["voice_focus", "voice_focus_light", "noise_only", "light"] as const;
+
+export type NoiseCancellationMode = (typeof NOISE_CANCELLATION_MODES)[number];
+
+/** Beta. VoiceDock Noise Cancelling (`speech_config.noise_cancellation`). */
+export interface NoiseCancellation {
+  /** Switch Noise Cancelling on for this assistant (default `false`) */
+  enabled?: boolean;
+  /**
+   * `"voice_focus"` (the default) keeps the main speaker and removes noise and background
+   * voices. `"voice_focus_light"` does the same with less processing. `"noise_only"` removes
+   * noise and keeps every voice. `"light"` is a mild clean-up with the least processing.
+   */
+  mode?: NoiseCancellationMode;
+  /** How strongly the audio is cleaned, 0-1 (default 0.9). Lower it when the caller's own voice sounds clipped. */
+  strength?: number;
+}
+
+/** Voice activity detection of a pipeline assistant (`speech_config.vad`). */
+export interface SpeechVad {
+  /**
+   * Speech probability above which audio counts as speech, 0.2-0.95 (default 0.4).
+   * Raise it when background voices or noise are taken for the caller.
+   */
+  activation_threshold?: number;
+  /** Seconds of speech before the detector reports that the caller started speaking, 0.05-1 (default 0.05) */
+  min_speech_duration?: number;
+  /** Seconds of silence before the detector reports that the caller stopped speaking, 0.1-2 (default 0.4) */
+  min_silence_duration?: number;
+  /**
+   * Which detector decides when the caller is speaking. `"standard"` is the built-in detector,
+   * tuned with the three settings above. `"noise_cancelling"` uses the speech signal of
+   * VoiceDock Noise Cancelling and needs `noise_cancellation.enabled`. `"auto"` (the default)
+   * picks `"noise_cancelling"` when Noise Cancelling is on and `"standard"` otherwise.
+   */
+  detector?: "auto" | "standard" | "noise_cancelling";
+  /**
+   * Fine-tuning for the `"noise_cancelling"` detector. A field you leave out keeps the value
+   * that fits the chosen Noise Cancelling mode.
+   */
+  noise_cancelling?: {
+    /** How little sound energy counts as speech, 1-15. Higher detects quieter speech. */
+    sensitivity?: number;
+    /** Seconds the detector keeps reporting speech after the caller's voice stops, 0-4.5 */
+    speech_hold_duration?: number;
+    /** Seconds of speech before the detector reports that the caller started speaking, 0-1 */
+    min_speech_duration?: number;
+  };
 }
 
 /** Ask the caller for consent before the call is processed. Inbound phone calls only. */
@@ -453,6 +575,12 @@ export interface PhoneNumber {
   /** Workflow that drives calls to this number (null when the assistant handles the conversation directly) */
   workflow_id?: string | null;
   workflow_name?: string | null;
+  /**
+   * E.164 number the call is forwarded to when the assistant cannot take it: a configuration
+   * error, an assistant-request that fails, times out or returns an error, or a required MCP
+   * server that is unreachable. `null` when off.
+   */
+  fallback_destination?: string | null;
   source?: string | null;
   is_active?: boolean;
   created_at: string;
@@ -477,6 +605,11 @@ export interface PhoneNumberUpdateParams {
    * numbers still run the workflow.
    */
   workflow_id?: string | null;
+  /**
+   * E.164 number the call is forwarded to when the assistant cannot take it. Pass `null`
+   * to turn it off. Cannot be the number itself.
+   */
+  fallback_destination?: string | null;
   is_active?: boolean;
 }
 
@@ -883,6 +1016,18 @@ export interface OutboundCallResponse {
   success: boolean;
   call_id: string;
   status: "dialing";
+}
+
+/** Result of `calls.deleteRecording()`. */
+export interface CallRecordingDeleteResponse {
+  /** Call ID */
+  id: string;
+  /** Always `true` on success */
+  recording_deleted: boolean;
+  /** `true` when there was no recording left to delete */
+  already_deleted: boolean;
+  /** Number of recording files removed */
+  files_deleted: number;
 }
 
 // --- Call Control ---
@@ -1429,6 +1574,61 @@ export interface AssistantRequestPayload extends WebhookBasePayload {
   message: WebhookBasePayload["message"] & {
     type: "assistant-request";
   };
+}
+
+/** Assistant settings an assistant-request response may set or override for one call. */
+export interface AssistantConfigOverride {
+  first_message?: string;
+  stt_config?: STTConfig;
+  llm_config?: LLMConfig;
+  tts_config?: TTSConfig;
+  analysis_plan?: AnalysisPlan;
+  postcall_stt_config?: Record<string, unknown>;
+  postcall_llm_config?: Record<string, unknown>;
+  speech_config?: SpeechConfig;
+  voicemail_detection?: boolean;
+  voicemail_message?: string;
+  autonomous_silence_handling?: boolean;
+  silence_timeout_seconds?: number;
+  max_duration_seconds?: number;
+  gdpr_mode?: boolean;
+}
+
+/**
+ * What your server may answer to an `assistant-request` webhook. Return `{}` to use the
+ * saved assistant, `assistant` for a one-time configuration, `assistant_id` with an optional
+ * `assistant_override` to start from a saved assistant, `destination` to forward the call
+ * to a person, or `error` to reject it.
+ */
+export interface AssistantRequestResponse {
+  /** A saved assistant of the same organization to use for this call */
+  assistant_id?: string;
+  /** Overrides on top of `assistant_id`. Each top-level key replaces that whole block. */
+  assistant_override?: AssistantConfigOverride;
+  /** Full one-time configuration, when not using `assistant_id` */
+  assistant?: AssistantConfigOverride;
+  /** Headers for the assistant's MCP servers, for this call only: MCP server id to header names and values */
+  mcp_headers?: Record<string, Record<string, string>>;
+  /** Maximum call duration in seconds, 1-43200 */
+  max_duration_seconds?: number;
+  /**
+   * Forward the call to a phone number instead of starting an assistant. Takes precedence
+   * over `error`. Uses the transfer trunk of the number that was called.
+   */
+  destination?: {
+    type?: "number";
+    /** E.164 number */
+    number: string;
+  };
+  /**
+   * Reject the call. The caller hears a short standard message; this text is stored with the
+   * call as the reason. With a fallback number on the number, the call is forwarded instead.
+   */
+  error?: string;
+  /** Webhook URL for this call only */
+  webhook_url?: string;
+  webhook_secret?: string;
+  webhook_events?: string[];
 }
 
 export interface StatusUpdatePayload extends WebhookBasePayload {
