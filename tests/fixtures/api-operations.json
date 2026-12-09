@@ -22,6 +22,10 @@
       "deprecated": false
     },
     {
+      "operation": "DELETE /calls/{}/recording",
+      "deprecated": false
+    },
+    {
       "operation": "DELETE /campaigns/{}",
       "deprecated": false
     },
@@ -207,7 +211,7 @@
     },
     {
       "operation": "GET /voices",
-      "deprecated": false
+      "deprecated": true
     },
     {
       "operation": "GET /workflows",

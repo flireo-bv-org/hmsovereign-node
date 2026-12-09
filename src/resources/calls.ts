@@ -5,6 +5,7 @@ import type {
   CallListParams,
   CallControlCommand,
   CallControlResponse,
+  CallRecordingDeleteResponse,
   OutboundCallParams,
   OutboundCallResponse,
   Pagination,
@@ -50,6 +51,18 @@ export class Calls {
     return this.client.request({
       method: "GET",
       path: `/calls/${encodePathParam(id)}`,
+    });
+  }
+
+  /**
+   * Permanently delete the audio recording of one call. The transcript, summary and
+   * analysis results stay. Safe to repeat: when the recording is already gone, the
+   * response has `already_deleted: true`.
+   */
+  async deleteRecording(id: string): Promise<CallRecordingDeleteResponse> {
+    return this.client.request({
+      method: "DELETE",
+      path: `/calls/${encodePathParam(id)}/recording`,
     });
   }
 

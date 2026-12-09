@@ -150,6 +150,23 @@ describe("Calls", () => {
     expect(mock.lastRequest.body).toEqual({ type: "say", content: "Hello there", end_after: true });
   });
 
+  it("deleteRecording() deletes the recording of one call", async () => {
+    mock.onRequest("DELETE", "/calls/c1/recording", {
+      id: "c1",
+      recording_deleted: true,
+      already_deleted: false,
+      files_deleted: 3,
+    });
+
+    const calls = new Calls(mock as any);
+    const result = await calls.deleteRecording("c1");
+
+    expect(mock.lastRequest.method).toBe("DELETE");
+    expect(mock.lastRequest.path).toBe("/calls/c1/recording");
+    expect(result.files_deleted).toBe(3);
+    expect(result.already_deleted).toBe(false);
+  });
+
   it("transfer() sends transfer command", async () => {
     mock.onRequest("POST", "/calls/c1/control", { success: true });
 
@@ -206,6 +223,19 @@ describe("Numbers", () => {
 
     expect(result.workflow_id).toBe("wf1");
     expect(mock.lastRequest.body).toEqual({ workflow_id: "wf1" });
+  });
+
+  it("update() sets a fallback number and clears it with null", async () => {
+    mock.onRequest("PATCH", "/numbers/n1", { number: { id: "n1", fallback_destination: "+31201234567" } });
+
+    const numbers = new Numbers(mock as any);
+    const result = await numbers.update("n1", { fallback_destination: "+31201234567" });
+
+    expect(result.fallback_destination).toBe("+31201234567");
+    expect(mock.lastRequest.body).toEqual({ fallback_destination: "+31201234567" });
+
+    await numbers.update("n1", { fallback_destination: null });
+    expect(mock.lastRequest.body).toEqual({ fallback_destination: null });
   });
 
   it("update() detaches a workflow with an explicit null that reaches the wire", async () => {

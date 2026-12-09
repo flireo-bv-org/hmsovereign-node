@@ -56,16 +56,23 @@
           "gpt-5-nano",
           "gpt-4.1",
           "gpt-4.1-mini",
-          "gpt-4.1-nano",
           "gpt-5.6-luna",
           "gpt-5.6-terra",
           "gpt-5.6-sol",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-terra",
           "gpt-4o-mini"
         ],
         "legacy_models": [
           "gpt-4o-mini",
-          "gpt-4.1-nano",
-          "gpt-5-nano"
+          "gpt-5-nano",
+          "gpt-5",
+          "gpt-5-mini",
+          "gpt-4.1",
+          "gpt-4.1-mini",
+          "gpt-5.1",
+          "gpt-5.4-nano"
         ],
         "pricing": {
           "type": "llm",
@@ -80,6 +87,9 @@
             "gpt-5.6-luna",
             "gpt-5.6-terra",
             "gpt-5.6-sol",
+            "gpt-6-luna",
+            "gpt-6-sol",
+            "gpt-6.1-terra",
             "gpt-5.4",
             "gpt-5.4-mini",
             "gpt-5.4-nano"
@@ -143,12 +153,18 @@
         "models": [
           "gemini-3.5-flash-lite",
           "gemini-3.5-flash",
+          "gemini-3.8-flash",
+          "gemini-2.5-flash-lite",
+          "gemini-2.5-flash"
+        ],
+        "legacy_models": [
           "gemini-2.5-flash-lite",
           "gemini-2.5-flash"
         ],
         "vertex_location": {
           "gemini-3.5-flash-lite": "eu",
           "gemini-3.5-flash": "eu",
+          "gemini-3.8-flash": "eu",
           "gemini-2.5-flash-lite": "europe-west4",
           "gemini-2.5-flash": "europe-west4"
         },
@@ -177,16 +193,25 @@
           "gemini-live-2.5-flash-native-audio",
           "gemini-2.5-flash-native-audio-preview-12-2025",
           "gemini-3.1-flash-live-preview",
-          "gemini-3.8-live"
+          "gemini-3.8-live",
+          "gemini-4-live"
         ],
         "legacy_models": [
-          "gemini-2.5-flash-native-audio-preview-12-2025"
+          "gemini-2.5-flash-native-audio-preview-12-2025",
+          "gemini-3.1-flash-live-preview"
         ],
         "model_requires": {
           "gemini-live-2.5-flash-native-audio": "google_vertex_secret_id",
           "gemini-2.5-flash-native-audio-preview-12-2025": "google_secret_id",
           "gemini-3.1-flash-live-preview": "google_secret_id",
-          "gemini-3.8-live": "google_secret_id"
+          "gemini-3.8-live": "google_secret_id",
+          "gemini-4-live": "google_secret_id"
+        },
+        "model_alt_route": {
+          "gemini-3.8-live": "google_vertex_secret_id"
+        },
+        "vertex_location": {
+          "gemini-3.8-live": "eu"
         },
         "pricing": {
           "type": "realtime",
@@ -240,6 +265,9 @@
           "grok-voice-3.0",
           "grok-voice-think-fast-2.0"
         ],
+        "legacy_models": [
+          "grok-voice-think-fast-2.0"
+        ],
         "pricing": {
           "type": "realtime",
           "units": [
@@ -281,10 +309,11 @@
         "label": "OpenAI GPT-Live",
         "kind": "realtime",
         "byok_secret": "openai_secret_id",
-        "default_model": "gpt-live-1",
+        "default_model": "gpt-live-1.1",
         "postcall_model": "gpt-5.4-mini",
         "models": [
-          "gpt-live-1"
+          "gpt-live-1",
+          "gpt-live-1.1"
         ],
         "pricing": {
           "type": "realtime",
@@ -298,14 +327,71 @@
           "beacon",
           "cinder",
           "stone",
-          "vesper"
+          "vesper",
+          "quartz",
+          "ripple",
+          "willow",
+          "gleam",
+          "meridian",
+          "bossa",
+          "tempo",
+          "delta",
+          "nuri",
+          "juni",
+          "flitz",
+          "brise",
+          "sillage",
+          "nira",
+          "harema",
+          "shida",
+          "noeul"
         ],
         "delegation": {
           "provider": "openai",
-          "default_model": "gpt-5.6-luna",
+          "modes": [
+            "responses",
+            "client"
+          ],
+          "default_mode": "responses",
+          "default_model": "gpt-6-luna",
           "models": [
-            "gpt-5.6-luna"
-          ]
+            "gpt-6-luna",
+            "gpt-6-sol",
+            "gpt-6.1-terra",
+            "gpt-6.1-sol",
+            "gpt-6.2-sol",
+            "gpt-6-astra",
+            "gpt-6.2-astra",
+            "gpt-5.6-luna",
+            "gpt-5.6-terra",
+            "gpt-5.6-sol"
+          ],
+          "reasoning_efforts": [
+            "none",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_reasoning_effort": "low",
+          "reasoning_effort_none_unsupported": [
+            "gpt-6.1-sol",
+            "gpt-6.2-sol",
+            "gpt-6-astra",
+            "gpt-6.2-astra"
+          ],
+          "service_tiers": [
+            "auto",
+            "default"
+          ],
+          "verbosities": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "max_output_tokens": {
+            "min": 256,
+            "max": 32768
+          }
         }
       },
       {
@@ -374,7 +460,8 @@
         "byok_secret": "elevenlabs_secret_id",
         "default_model": "scribe_v2_realtime",
         "models": [
-          "scribe_v2_realtime"
+          "scribe_v2_realtime",
+          "scribe_v3_live"
         ],
         "pricing": {
           "type": "stt",
@@ -504,8 +591,9 @@
         "id": "elevenlabs",
         "label": "ElevenLabs Scribe",
         "byok_secret": "elevenlabs_secret_id",
-        "default_model": "scribe_v2",
+        "default_model": "scribe_v3",
         "models": [
+          "scribe_v3",
           "scribe_v2"
         ],
         "pricing": {
@@ -552,16 +640,23 @@
           "gpt-5-nano",
           "gpt-4.1",
           "gpt-4.1-mini",
-          "gpt-4.1-nano",
           "gpt-5.6-luna",
           "gpt-5.6-terra",
           "gpt-5.6-sol",
+          "gpt-6-luna",
+          "gpt-6-sol",
+          "gpt-6.1-terra",
           "gpt-4o-mini"
         ],
         "legacy_models": [
           "gpt-4o-mini",
-          "gpt-4.1-nano",
-          "gpt-5-nano"
+          "gpt-5-nano",
+          "gpt-5",
+          "gpt-5-mini",
+          "gpt-4.1",
+          "gpt-4.1-mini",
+          "gpt-5.1",
+          "gpt-5.4-nano"
         ],
         "pricing": {
           "type": "llm",
@@ -647,6 +742,9 @@
           "eleven_multilingual_v2",
           "eleven_turbo_v2_5"
         ],
+        "legacy_models": [
+          "eleven_turbo_v2_5"
+        ],
         "pricing": {
           "type": "tts",
           "units": [
@@ -708,14 +806,24 @@
           "google_secret_id",
           "google_vertex_secret_id"
         ],
-        "default_model": "gemini-3.1-flash-tts-preview",
+        "default_model": "gemini-3.8-flash-tts",
         "models": [
+          "gemini-3.8-flash-tts",
+          "gemini-3.8-flash-lite-tts",
+          "gemini-3.1-flash-tts-preview",
+          "gemini-2.5-flash-preview-tts",
+          "gemini-2.5-pro-preview-tts",
+          "chirp-3-hd"
+        ],
+        "legacy_models": [
           "gemini-3.1-flash-tts-preview",
           "gemini-2.5-flash-preview-tts",
           "gemini-2.5-pro-preview-tts",
           "chirp-3-hd"
         ],
         "model_requires": {
+          "gemini-3.8-flash-tts": "google_secret_id",
+          "gemini-3.8-flash-lite-tts": "google_secret_id",
           "gemini-3.1-flash-tts-preview": "google_secret_id",
           "gemini-2.5-flash-preview-tts": "google_secret_id",
           "gemini-2.5-pro-preview-tts": "google_secret_id",
@@ -936,6 +1044,8 @@
     "speech": {
       "applies_to": {
         "turn_taking": "pipeline",
+        "vad": "pipeline",
+        "noise_cancellation": "both",
         "pronunciation": "pipeline",
         "background_audio": "both",
         "silence": "both",
@@ -969,6 +1079,64 @@
           "min": 0.2,
           "max": 5,
           "default": 1.5
+        }
+      },
+      "vad": {
+        "activation_threshold": {
+          "min": 0.2,
+          "max": 0.95,
+          "default": 0.4
+        },
+        "min_speech_duration": {
+          "min": 0.05,
+          "max": 1,
+          "default": 0.05
+        },
+        "min_silence_duration": {
+          "min": 0.1,
+          "max": 2,
+          "default": 0.4
+        },
+        "detector": {
+          "enum": [
+            "auto",
+            "standard",
+            "noise_cancelling"
+          ],
+          "default": "auto"
+        },
+        "noise_cancelling": {
+          "sensitivity": {
+            "min": 1,
+            "max": 15
+          },
+          "speech_hold_duration": {
+            "min": 0,
+            "max": 4.5
+          },
+          "min_speech_duration": {
+            "min": 0,
+            "max": 1
+          }
+        }
+      },
+      "noise_cancellation": {
+        "enabled": {
+          "default": false
+        },
+        "mode": {
+          "enum": [
+            "voice_focus",
+            "voice_focus_light",
+            "noise_only",
+            "light"
+          ],
+          "default": "voice_focus"
+        },
+        "strength": {
+          "min": 0,
+          "max": 1,
+          "default": 0.9
         }
       },
       "pronunciation": {
@@ -1088,11 +1256,11 @@
         ]
       },
       "prompt_base": {
-        "nl": "Je bent een mens die opbelt. Je bent geen assistent en geen AI, en je zegt dat ook niet.\nJe spreekt Nederlands, in korte, gewone zinnen zoals mensen aan de telefoon praten.\n\nRegels voor het gesprek:\n- De ander neemt op en begint. Zeg niets tot de ander iets heeft gezegd.\n- Je hebt Ã©Ã©n doel. Werk daar rustig naartoe en verzin geen tweede doel.\n- Gegevens noem je precies zoals ze hieronder staan, woord voor woord.\n- Vraagt de ander iets wat je niet weet, zeg dan dat je het niet weet. Verzin niets.\n- Blijf in je rol, ook als de ander vreemd reageert.\n- {afsluiten}\n\nWie je bent:\n{persona}\n\nJe doel:\n{doel}\n\nWat je weet:\n{feiten}\n\nGegevens die je kunt noemen als erom gevraagd wordt:\n{gegevens}\n",
+        "nl": "Je bent een mens die opbelt. Je bent geen assistent en geen AI, en je zegt dat ook niet.\nJe spreekt Nederlands, in korte, gewone zinnen zoals mensen aan de telefoon praten.\n\nRegels voor het gesprek:\n- De ander neemt op en begint. Zeg niets tot de ander iets heeft gezegd.\n- Je hebt één doel. Werk daar rustig naartoe en verzin geen tweede doel.\n- Gegevens noem je precies zoals ze hieronder staan, woord voor woord.\n- Vraagt de ander iets wat je niet weet, zeg dan dat je het niet weet. Verzin niets.\n- Blijf in je rol, ook als de ander vreemd reageert.\n- {afsluiten}\n\nWie je bent:\n{persona}\n\nJe doel:\n{doel}\n\nWat je weet:\n{feiten}\n\nGegevens die je kunt noemen als erom gevraagd wordt:\n{gegevens}\n",
         "en": "You are a person making a phone call. You are not an assistant and not an AI, and you never say so.\nYou speak English, in short, ordinary sentences, the way people talk on the phone.\n\nRules for the call:\n- The other side answers and speaks first. Say nothing until they have said something.\n- You have one goal. Work towards it calmly and do not invent a second one.\n- Say any details exactly as written below, word for word.\n- If you are asked something you do not know, say you do not know. Do not make anything up.\n- Stay in your role, even if the other side reacts strangely.\n- {afsluiten}\n\nWho you are:\n{persona}\n\nYour goal:\n{doel}\n\nWhat you know:\n{feiten}\n\nDetails you can give when asked:\n{gegevens}\n"
       },
       "closing": {
-        "nl": "Is je doel bereikt en hebben jullie afscheid genomen, roep dan end_call aan. Neem maar Ã©Ã©n keer afscheid.",
+        "nl": "Is je doel bereikt en hebben jullie afscheid genomen, roep dan end_call aan. Neem maar één keer afscheid.",
         "en": "Once your goal is reached and you have said goodbye, call end_call. Say goodbye only once."
       },
       "no_hangup": {
@@ -1624,10 +1792,12 @@
                 "gpt-5-nano",
                 "gpt-4.1",
                 "gpt-4.1-mini",
-                "gpt-4.1-nano",
                 "gpt-5.6-luna",
                 "gpt-5.6-terra",
                 "gpt-5.6-sol",
+                "gpt-6-luna",
+                "gpt-6-sol",
+                "gpt-6.1-terra",
                 "gpt-4o-mini"
               ]
             },
@@ -1799,6 +1969,7 @@
               "enum": [
                 "gemini-3.5-flash-lite",
                 "gemini-3.5-flash",
+                "gemini-3.8-flash",
                 "gemini-2.5-flash-lite",
                 "gemini-2.5-flash"
               ]
@@ -1861,7 +2032,8 @@
                 "gemini-live-2.5-flash-native-audio",
                 "gemini-2.5-flash-native-audio-preview-12-2025",
                 "gemini-3.1-flash-live-preview",
-                "gemini-3.8-live"
+                "gemini-3.8-live",
+                "gemini-4-live"
               ]
             },
             "voice": {
@@ -2181,7 +2353,8 @@
             "model": {
               "type": "string",
               "enum": [
-                "gpt-live-1"
+                "gpt-live-1",
+                "gpt-live-1.1"
               ]
             },
             "voice": {
@@ -2191,22 +2364,89 @@
                 "beacon",
                 "cinder",
                 "stone",
-                "vesper"
+                "vesper",
+                "quartz",
+                "ripple",
+                "willow",
+                "gleam",
+                "meridian",
+                "bossa",
+                "tempo",
+                "delta",
+                "nuri",
+                "juni",
+                "flitz",
+                "brise",
+                "sillage",
+                "nira",
+                "harema",
+                "shida",
+                "noeul"
               ],
               "default": "marin"
             },
             "delegation": {
               "type": "object",
               "properties": {
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "responses",
+                    "client"
+                  ],
+                  "default": "responses"
+                },
                 "model": {
                   "type": "string",
                   "enum": [
-                    "gpt-5.6-luna"
+                    "gpt-6-luna",
+                    "gpt-6-sol",
+                    "gpt-6.1-terra",
+                    "gpt-6.1-sol",
+                    "gpt-6.2-sol",
+                    "gpt-6-astra",
+                    "gpt-6.2-astra",
+                    "gpt-5.6-luna",
+                    "gpt-5.6-terra",
+                    "gpt-5.6-sol"
                   ],
-                  "default": "gpt-5.6-luna"
+                  "default": "gpt-6-luna"
                 },
                 "instructions": {
                   "type": "string"
+                },
+                "reasoning_effort": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "low",
+                    "medium",
+                    "high"
+                  ],
+                  "default": "low"
+                },
+                "service_tier": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "default"
+                  ]
+                },
+                "verbosity": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high"
+                  ]
+                },
+                "parallel_tool_calls": {
+                  "type": "boolean"
+                },
+                "max_output_tokens": {
+                  "type": "integer",
+                  "minimum": 256,
+                  "maximum": 32768
                 }
               }
             },
@@ -2435,7 +2675,8 @@
             "model": {
               "type": "string",
               "enum": [
-                "scribe_v2_realtime"
+                "scribe_v2_realtime",
+                "scribe_v3_live"
               ]
             },
             "language": {
@@ -2855,6 +3096,8 @@
             "model": {
               "type": "string",
               "enum": [
+                "gemini-3.8-flash-tts",
+                "gemini-3.8-flash-lite-tts",
                 "gemini-3.1-flash-tts-preview",
                 "gemini-2.5-flash-preview-tts",
                 "gemini-2.5-pro-preview-tts",
@@ -2979,6 +3222,7 @@
             "model": {
               "type": "string",
               "enum": [
+                "scribe_v3",
                 "scribe_v2"
               ]
             },
@@ -3107,10 +3351,12 @@
                 "gpt-5-nano",
                 "gpt-4.1",
                 "gpt-4.1-mini",
-                "gpt-4.1-nano",
                 "gpt-5.6-luna",
                 "gpt-5.6-terra",
                 "gpt-5.6-sol",
+                "gpt-6-luna",
+                "gpt-6-sol",
+                "gpt-6.1-terra",
                 "gpt-4o-mini"
               ]
             }

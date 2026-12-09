@@ -7,11 +7,13 @@ import type {
   ArenaVerdict,
   ArenaVoidReason,
   Assistant,
+  AssistantRequestResponse,
   AssistantCreateParams,
   AssistantUpdateParams,
   BYOKProvider,
   Call,
   CallChannel,
+  CallRecordingDeleteResponse,
   CallMessage,
   CampaignLeadCreateParams,
   CampaignStatus,
@@ -22,10 +24,13 @@ import type {
   LeadStatus,
   McpServerTestResult,
   McpToolDefinition,
+  NoiseCancellationMode,
   NumberWhatsapp,
   NumberWhatsappStatus,
   NumberWhatsappUpdateParams,
   OrganizationGetParams,
+  PhoneNumber,
+  PhoneNumberUpdateParams,
   RealtimeLLMProvider,
   STTProvider,
   SipTrunkCreateParams,
@@ -69,6 +74,29 @@ describe("assistant configuration", () => {
     expectTypeOf<TTSConfig["speaking_rate"]>().toEqualTypeOf<number | undefined>();
   });
 
+  it("types the backend settings of a GPT-Live assistant", () => {
+    type Delegation = NonNullable<LLMConfig["delegation"]>;
+    expectTypeOf<Delegation["mode"]>().toEqualTypeOf<"responses" | "client" | undefined>();
+    expectTypeOf<Delegation["reasoning_effort"]>().toEqualTypeOf<"none" | "low" | "medium" | "high" | undefined>();
+    expectTypeOf<Delegation["service_tier"]>().toEqualTypeOf<"auto" | "default" | undefined>();
+    expectTypeOf<Delegation["verbosity"]>().toEqualTypeOf<"low" | "medium" | "high" | undefined>();
+    expectTypeOf<Delegation["parallel_tool_calls"]>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<Delegation["max_output_tokens"]>().toEqualTypeOf<number | undefined>();
+    expectTypeOf<"noeul">().toExtend<NonNullable<LLMConfig["voice"]>>();
+  });
+
+  it("types Noise Cancelling and voice activity detection", () => {
+    type Noise = NonNullable<SpeechConfig["noise_cancellation"]>;
+    expectTypeOf<Noise["enabled"]>().toEqualTypeOf<boolean | undefined>();
+    expectTypeOf<Noise["mode"]>().toEqualTypeOf<NoiseCancellationMode | undefined>();
+    expectTypeOf<"voice_focus_light">().toExtend<NoiseCancellationMode>();
+    expectTypeOf<Noise["strength"]>().toEqualTypeOf<number | undefined>();
+    type Vad = NonNullable<SpeechConfig["vad"]>;
+    expectTypeOf<Vad["activation_threshold"]>().toEqualTypeOf<number | undefined>();
+    expectTypeOf<Vad["detector"]>().toEqualTypeOf<"auto" | "standard" | "noise_cancelling" | undefined>();
+    expectTypeOf<NonNullable<Vad["noise_cancelling"]>["speech_hold_duration"]>().toEqualTypeOf<number | undefined>();
+  });
+
   it("accepts speech and analysis settings on create and update", () => {
     expectTypeOf<AssistantCreateParams["speech_config"]>().toEqualTypeOf<SpeechConfig | undefined>();
     expectTypeOf<AssistantCreateParams>().toHaveProperty("analysis_plan");
@@ -103,7 +131,30 @@ describe("calls, usage and organizations", () => {
   });
 });
 
+describe("phone numbers", () => {
+  it("sets and clears the fallback number through update", () => {
+    expectTypeOf<PhoneNumber["fallback_destination"]>().toEqualTypeOf<string | null | undefined>();
+    expectTypeOf<PhoneNumberUpdateParams["fallback_destination"]>().toEqualTypeOf<string | null | undefined>();
+  });
+});
+
+describe("calls", () => {
+  it("describes the result of deleting a recording", () => {
+    expectTypeOf<CallRecordingDeleteResponse["already_deleted"]>().toEqualTypeOf<boolean>();
+    expectTypeOf<CallRecordingDeleteResponse["files_deleted"]>().toEqualTypeOf<number>();
+  });
+});
+
 describe("webhook payloads", () => {
+  it("types the answer to an assistant-request", () => {
+    expectTypeOf<{ destination: { number: string } }>().toExtend<AssistantRequestResponse>();
+    expectTypeOf<{ assistant_id: string; assistant_override: { first_message: string } }>().toExtend<AssistantRequestResponse>();
+    expectTypeOf<AssistantRequestResponse["error"]>().toEqualTypeOf<string | undefined>();
+    expectTypeOf<NonNullable<AssistantRequestResponse["assistant"]>["speech_config"]>().toEqualTypeOf<
+      SpeechConfig | undefined
+    >();
+  });
+
   it("carries the end reason and the call times", () => {
     type Report = EndOfCallReportPayload["message"];
     expectTypeOf<Report["end_reason"]>().toEqualTypeOf<string | undefined>();
