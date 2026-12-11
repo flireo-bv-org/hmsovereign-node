@@ -810,23 +810,14 @@
         "models": [
           "gemini-3.8-flash-tts",
           "gemini-3.8-flash-lite-tts",
-          "gemini-3.1-flash-tts-preview",
-          "gemini-2.5-flash-preview-tts",
-          "gemini-2.5-pro-preview-tts",
           "chirp-3-hd"
         ],
         "legacy_models": [
-          "gemini-3.1-flash-tts-preview",
-          "gemini-2.5-flash-preview-tts",
-          "gemini-2.5-pro-preview-tts",
           "chirp-3-hd"
         ],
         "model_requires": {
           "gemini-3.8-flash-tts": "google_secret_id",
           "gemini-3.8-flash-lite-tts": "google_secret_id",
-          "gemini-3.1-flash-tts-preview": "google_secret_id",
-          "gemini-2.5-flash-preview-tts": "google_secret_id",
-          "gemini-2.5-pro-preview-tts": "google_secret_id",
           "chirp-3-hd": "google_vertex_secret_id"
         },
         "vertex_location": {
@@ -3098,9 +3089,6 @@
               "enum": [
                 "gemini-3.8-flash-tts",
                 "gemini-3.8-flash-lite-tts",
-                "gemini-3.1-flash-tts-preview",
-                "gemini-2.5-flash-preview-tts",
-                "gemini-2.5-pro-preview-tts",
                 "chirp-3-hd"
               ]
             },
