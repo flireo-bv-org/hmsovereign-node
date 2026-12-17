@@ -4,6 +4,13 @@ All notable changes to this package are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-17
+
+### Added
+
+- `"kugelaudio"` and `"gradium"` in `TTS_PROVIDERS` / `TTSProvider` and `STT_PROVIDERS` / `STTProvider`. KugelAudio: `model: "kugel-3.5"` for voices (numeric `voice_id` as a string, `language` for text normalisation, default `nl`) and `model: "kugel-ear-1"` for speech-to-text, on KugelAudio's EU endpoint. Gradium: `model: "default"` for speech-to-text and voices; VoiceDock connects to Gradium's EU endpoint, but Gradium does not guarantee EU-only processing. See https://doc.voicedock.ai/docs/core-concepts/assistants#kugelaudio-voices.
+- `"kugelaudio"` and `"gradium"` in `BYOKProvider`, and `kugelaudio_secret_id` / `gradium_secret_id` in `BYOKKeys`. One key per provider covers both speech-to-text and voices.
+
 ## [2.7.0] - 2026-12-17
 
 ### Added
