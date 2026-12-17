@@ -34,7 +34,7 @@ export interface ApiError {
 // array, so the two can never drift from each other.
 
 /** Speech-to-text providers (catalog section `stt`). */
-export const STT_PROVIDERS = ["deepgram", "elevenlabs", "gladia", "mistral", "google"] as const;
+export const STT_PROVIDERS = ["deepgram", "elevenlabs", "gladia", "mistral", "google", "gradium", "kugelaudio"] as const;
 
 export type STTProvider = (typeof STT_PROVIDERS)[number];
 
@@ -62,7 +62,7 @@ export type LLMProvider = (typeof LLM_PROVIDERS)[number];
  * `"voicedock"` is deprecated: the VoiceDock voice (beta) has been discontinued on the platform.
  * It stays in the list until the next major version.
  */
-export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "mistral", "voicedock"] as const;
+export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "mistral", "kugelaudio", "gradium", "voicedock"] as const;
 
 export type TTSProvider = (typeof TTS_PROVIDERS)[number];
 
@@ -330,9 +330,9 @@ export interface XAITurnDetection {
 export interface TTSConfig {
   provider: TTSProvider;
   voice_id: string;
-  /** ElevenLabs, Google, Mistral (`voxtral-mini-tts-3`) and VoiceDock (`voicedock-1`) */
+  /** ElevenLabs, Google, Mistral (`voxtral-mini-tts-3`), KugelAudio (`kugel-3.5`), Gradium (`default`) and VoiceDock (`voicedock-1`) */
   model?: string;
-  /** Inworld only */
+  /** Inworld and KugelAudio (ISO 639-1, default `nl`; drives KugelAudio's text normalisation) */
   language?: string;
   /** ElevenLabs only (0-1) */
   stability?: number;
@@ -1156,7 +1156,9 @@ export type BYOKProvider =
   | "gladia"
   | "mistral"
   | "google"
-  | "google_vertex";
+  | "google_vertex"
+  | "kugelaudio"
+  | "gradium";
 
 /** BYOK keys as stored — vault secret IDs per provider */
 export interface BYOKKeys {
@@ -1170,6 +1172,8 @@ export interface BYOKKeys {
   mistral_secret_id?: string | null;
   google_secret_id?: string | null;
   google_vertex_secret_id?: string | null;
+  kugelaudio_secret_id?: string | null;
+  gradium_secret_id?: string | null;
 }
 
 export interface BYOKSetParams {

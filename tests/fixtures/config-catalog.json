@@ -32,6 +32,7 @@
     "tts": [
       "per_1k_chars",
       "per_1m_chars",
+      "per_minute",
       "per_1m_input_tokens",
       "per_1m_output_tokens"
     ]
@@ -513,6 +514,76 @@
             "per_minute_streaming"
           ]
         }
+      },
+      {
+        "id": "gradium",
+        "label": "Gradium (not EU-resident)",
+        "byok_secret": "gradium_secret_id",
+        "default_model": "default",
+        "models": [
+          "default"
+        ],
+        "model_languages": {
+          "default": [
+            "multi",
+            "nl",
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "pt",
+            "pl",
+            "ja",
+            "ko",
+            "ar",
+            "hi",
+            "sv",
+            "no",
+            "fi"
+          ]
+        },
+        "pricing": {
+          "type": "stt",
+          "units": [
+            "per_hour"
+          ]
+        }
+      },
+      {
+        "id": "kugelaudio",
+        "label": "KugelAudio",
+        "byok_secret": "kugelaudio_secret_id",
+        "default_model": "kugel-ear-1",
+        "models": [
+          "kugel-ear-1"
+        ],
+        "model_languages": {
+          "kugel-ear-1": [
+            "multi",
+            "nl",
+            "en",
+            "de",
+            "fr",
+            "es",
+            "it",
+            "pt",
+            "pl",
+            "ro",
+            "tr",
+            "cs",
+            "ru",
+            "vi",
+            "ar",
+            "zh"
+          ]
+        },
+        "pricing": {
+          "type": "stt",
+          "units": [
+            "per_hour"
+          ]
+        }
       }
     ],
     "languages": [
@@ -795,6 +866,38 @@
         "legacy_models": [
           "inworld-tts-1.5-max",
           "inworld-tts-1.5-mini"
+        ],
+        "pricing": {
+          "type": "tts",
+          "units": [
+            "per_1m_chars"
+          ]
+        },
+        "voice_id": "free"
+      },
+      {
+        "id": "kugelaudio",
+        "label": "KugelAudio",
+        "byok_secret": "kugelaudio_secret_id",
+        "default_model": "kugel-3.5",
+        "models": [
+          "kugel-3.5"
+        ],
+        "pricing": {
+          "type": "tts",
+          "units": [
+            "per_minute"
+          ]
+        },
+        "voice_id": "free"
+      },
+      {
+        "id": "gradium",
+        "label": "Gradium (not EU-resident)",
+        "byok_secret": "gradium_secret_id",
+        "default_model": "default",
+        "models": [
+          "default"
         ],
         "pricing": {
           "type": "tts",
@@ -2958,6 +3061,118 @@
             "model",
             "language"
           ]
+        },
+        {
+          "title": "Gradium (not EU-resident)",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "gradium"
+              ]
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "default"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "multi",
+                "nl",
+                "en",
+                "de",
+                "fr",
+                "es",
+                "it",
+                "pt",
+                "pl",
+                "ru",
+                "ja",
+                "ko",
+                "zh",
+                "ar",
+                "hi",
+                "da",
+                "sv",
+                "no",
+                "fi",
+                "cs",
+                "hu",
+                "ro",
+                "bg",
+                "hr",
+                "sk",
+                "tr",
+                "id",
+                "vi"
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "model",
+            "language"
+          ]
+        },
+        {
+          "title": "KugelAudio",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "kugelaudio"
+              ]
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "kugel-ear-1"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "multi",
+                "nl",
+                "en",
+                "de",
+                "fr",
+                "es",
+                "it",
+                "pt",
+                "pl",
+                "ru",
+                "ja",
+                "ko",
+                "zh",
+                "ar",
+                "hi",
+                "da",
+                "sv",
+                "no",
+                "fi",
+                "cs",
+                "hu",
+                "ro",
+                "bg",
+                "hr",
+                "sk",
+                "tr",
+                "id",
+                "vi"
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "model",
+            "language"
+          ]
         }
       ]
     },
@@ -3062,6 +3277,59 @@
               "type": "number",
               "minimum": 0.5,
               "maximum": 2
+            }
+          },
+          "required": [
+            "provider",
+            "voice_id"
+          ]
+        },
+        {
+          "title": "KugelAudio",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "kugelaudio"
+              ]
+            },
+            "voice_id": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "kugel-3.5"
+              ]
+            },
+            "language": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "voice_id"
+          ]
+        },
+        {
+          "title": "Gradium (not EU-resident)",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "gradium"
+              ]
+            },
+            "voice_id": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "default"
+              ]
             }
           },
           "required": [
