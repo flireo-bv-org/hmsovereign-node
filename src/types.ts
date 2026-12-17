@@ -62,7 +62,7 @@ export type LLMProvider = (typeof LLM_PROVIDERS)[number];
  * `"voicedock"` is deprecated: the VoiceDock voice (beta) has been discontinued on the platform.
  * It stays in the list until the next major version.
  */
-export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "voicedock"] as const;
+export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "mistral", "voicedock"] as const;
 
 export type TTSProvider = (typeof TTS_PROVIDERS)[number];
 
@@ -330,7 +330,7 @@ export interface XAITurnDetection {
 export interface TTSConfig {
   provider: TTSProvider;
   voice_id: string;
-  /** ElevenLabs, Google and VoiceDock (`voicedock-1`) */
+  /** ElevenLabs, Google, Mistral (`voxtral-mini-tts-3`) and VoiceDock (`voicedock-1`) */
   model?: string;
   /** Inworld only */
   language?: string;

@@ -51,9 +51,6 @@
           "gpt-5.4-nano",
           "gpt-5.2",
           "gpt-5.1",
-          "gpt-5",
-          "gpt-5-mini",
-          "gpt-5-nano",
           "gpt-4.1",
           "gpt-4.1-mini",
           "gpt-5.6-luna",
@@ -66,9 +63,6 @@
         ],
         "legacy_models": [
           "gpt-4o-mini",
-          "gpt-5-nano",
-          "gpt-5",
-          "gpt-5-mini",
           "gpt-4.1",
           "gpt-4.1-mini",
           "gpt-5.1",
@@ -492,7 +486,8 @@
         "default_model": "voxtral-mini-latest",
         "models": [
           "voxtral-mini-latest",
-          "voxtral-mini-transcribe-realtime-2602"
+          "voxtral-mini-transcribe-realtime-2602",
+          "voxtral-mini-transcribe-realtime-3"
         ],
         "pricing": {
           "type": "stt",
@@ -618,6 +613,21 @@
             "per_minute_batch"
           ]
         }
+      },
+      {
+        "id": "mistral",
+        "label": "Mistral (Voxtral)",
+        "byok_secret": "mistral_secret_id",
+        "default_model": "voxtral-mini-transcribe-3",
+        "models": [
+          "voxtral-mini-transcribe-3"
+        ],
+        "pricing": {
+          "type": "stt",
+          "units": [
+            "per_minute_batch"
+          ]
+        }
       }
     ]
   },
@@ -635,9 +645,6 @@
           "gpt-5.4-nano",
           "gpt-5.2",
           "gpt-5.1",
-          "gpt-5",
-          "gpt-5-mini",
-          "gpt-5-nano",
           "gpt-4.1",
           "gpt-4.1-mini",
           "gpt-5.6-luna",
@@ -646,13 +653,11 @@
           "gpt-6-luna",
           "gpt-6-sol",
           "gpt-6.1-terra",
+          "gpt-6.2-sol",
           "gpt-4o-mini"
         ],
         "legacy_models": [
           "gpt-4o-mini",
-          "gpt-5-nano",
-          "gpt-5",
-          "gpt-5-mini",
           "gpt-4.1",
           "gpt-4.1-mini",
           "gpt-5.1",
@@ -909,6 +914,34 @@
           "ursa",
           "zagan",
           "zenith"
+        ]
+      },
+      {
+        "id": "mistral",
+        "label": "Mistral (Voxtral TTS, EU)",
+        "byok_secret": "mistral_secret_id",
+        "default_model": "voxtral-mini-tts-3",
+        "models": [
+          "voxtral-mini-tts-3"
+        ],
+        "pricing": {
+          "type": "tts",
+          "units": [
+            "per_1m_chars"
+          ]
+        },
+        "default_voice": "voice_3145",
+        "voice_id": "enum",
+        "voices": [
+          "voice_3145",
+          "voice_3150",
+          "voice_478",
+          "voice_3149",
+          "voice_590",
+          "voice_481",
+          "voice_592",
+          "voice_483",
+          "voice_482"
         ]
       },
       {
@@ -1778,9 +1811,6 @@
                 "gpt-5.4-nano",
                 "gpt-5.2",
                 "gpt-5.1",
-                "gpt-5",
-                "gpt-5-mini",
-                "gpt-5-nano",
                 "gpt-4.1",
                 "gpt-4.1-mini",
                 "gpt-5.6-luna",
@@ -2829,7 +2859,8 @@
               "type": "string",
               "enum": [
                 "voxtral-mini-latest",
-                "voxtral-mini-transcribe-realtime-2602"
+                "voxtral-mini-transcribe-realtime-2602",
+                "voxtral-mini-transcribe-realtime-3"
               ]
             },
             "language": {
@@ -3162,6 +3193,43 @@
           ]
         },
         {
+          "title": "Mistral (Voxtral TTS, EU)",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "mistral"
+              ]
+            },
+            "voice_id": {
+              "type": "string",
+              "enum": [
+                "voice_3145",
+                "voice_3150",
+                "voice_478",
+                "voice_3149",
+                "voice_590",
+                "voice_481",
+                "voice_592",
+                "voice_483",
+                "voice_482"
+              ],
+              "default": "voice_3145"
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "voxtral-mini-tts-3"
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "voice_id"
+          ]
+        },
+        {
           "title": "VoiceDock (beta)",
           "type": "object",
           "properties": {
@@ -3308,6 +3376,61 @@
             "provider",
             "model"
           ]
+        },
+        {
+          "title": "Mistral (Voxtral)",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "mistral"
+              ]
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "voxtral-mini-transcribe-3"
+              ]
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "multi",
+                "nl",
+                "en",
+                "de",
+                "fr",
+                "es",
+                "it",
+                "pt",
+                "pl",
+                "ru",
+                "ja",
+                "ko",
+                "zh",
+                "ar",
+                "hi",
+                "da",
+                "sv",
+                "no",
+                "fi",
+                "cs",
+                "hu",
+                "ro",
+                "bg",
+                "hr",
+                "sk",
+                "tr",
+                "id",
+                "vi"
+              ]
+            }
+          },
+          "required": [
+            "provider",
+            "model"
+          ]
         }
       ]
     },
@@ -3334,9 +3457,6 @@
                 "gpt-5.4-nano",
                 "gpt-5.2",
                 "gpt-5.1",
-                "gpt-5",
-                "gpt-5-mini",
-                "gpt-5-nano",
                 "gpt-4.1",
                 "gpt-4.1-mini",
                 "gpt-5.6-luna",
@@ -3345,6 +3465,7 @@
                 "gpt-6-luna",
                 "gpt-6-sol",
                 "gpt-6.1-terra",
+                "gpt-6.2-sol",
                 "gpt-4o-mini"
               ]
             }
