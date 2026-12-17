@@ -4,6 +4,16 @@ All notable changes to this package are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-17
+
+### Added
+
+- `"mistral"` in `TTS_PROVIDERS` and `TTSProvider`, for Mistral Voxtral TTS: `model: "voxtral-mini-tts-3"`, with the voice in `voice_id` (for example `voice_3145`, a Dutch voice). See https://doc.voicedock.ai/docs/core-concepts/assistants#mistral-voxtral-tts.
+
+### Changed
+
+- Model names are plain strings, so the models added to the platform since 2.6.0 need no type change: `voxtral-mini-transcribe-realtime-3` under `stt_config`, `voxtral-mini-transcribe-3` in `postcall_stt_config`, and `gpt-6.2-sol` in `postcall_llm_config`. `gpt-5`, `gpt-5-mini` and `gpt-5-nano` are no longer accepted by the platform.
+
 ## [2.6.0] - 2026-12-09
 
 ### Added
