@@ -62,7 +62,7 @@ export type LLMProvider = (typeof LLM_PROVIDERS)[number];
  * `"voicedock"` is deprecated: the VoiceDock voice (beta) has been discontinued on the platform.
  * It stays in the list until the next major version.
  */
-export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "mistral", "kugelaudio", "gradium", "voicedock"] as const;
+export const TTS_PROVIDERS = ["elevenlabs", "inworld", "google", "xai", "deepgram", "mistral", "kugelaudio", "gradium", "voicedock"] as const;
 
 export type TTSProvider = (typeof TTS_PROVIDERS)[number];
 
@@ -330,7 +330,7 @@ export interface XAITurnDetection {
 export interface TTSConfig {
   provider: TTSProvider;
   voice_id: string;
-  /** ElevenLabs, Google, Mistral (`voxtral-mini-tts-3`), KugelAudio (`kugel-3.5`), Gradium (`default`) and VoiceDock (`voicedock-1`) */
+  /** ElevenLabs, Google, Deepgram (`flux-tts`; the voice goes in `voice_id`, for example `flux-sanne-nl`), Mistral (`voxtral-mini-tts-3`), KugelAudio (`kugel-3.5`), Gradium (`default`) and VoiceDock (`voicedock-1`) */
   model?: string;
   /** Inworld and KugelAudio (ISO 639-1, default `nl`; drives KugelAudio's text normalisation) */
   language?: string;

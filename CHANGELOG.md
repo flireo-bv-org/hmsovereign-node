@@ -4,6 +4,12 @@ All notable changes to this package are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-19
+
+### Added
+
+- `"deepgram"` in `TTS_PROVIDERS` and `TTSProvider`, for Deepgram Flux TTS on pipeline assistants: `model: "flux-tts"`, with the voice in `voice_id`. Dutch voices: `flux-sanne-nl` (the default), `flux-anouk-nl`, `flux-fleur-nl`, `flux-irene-nl`, `flux-monique-nl`, `flux-yvonne-nl`, `flux-bram-nl`, `flux-luuk-nl` and `flux-ruben-nl`. Flemish voices: `flux-lotte-nl`, `flux-veerle-nl`, `flux-dirk-nl` and `flux-niels-nl`. The voice decides the language, so `language` is not needed. Audio is generated on Deepgram's EU endpoint. It runs on platform keys or on your own Deepgram key, the same `deepgram_secret_id` as Deepgram speech-to-text, so `BYOKProvider` and `BYOKKeys` need no change. See https://doc.voicedock.ai/docs/core-concepts/assistants#deepgram-flux-tts.
+
 ## [2.8.0] - 2026-12-17
 
 ### Added

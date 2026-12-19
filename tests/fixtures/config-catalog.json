@@ -1020,6 +1020,38 @@
         ]
       },
       {
+        "id": "deepgram",
+        "label": "Deepgram (Flux TTS, EU)",
+        "byok_secret": "deepgram_secret_id",
+        "default_model": "flux-tts",
+        "models": [
+          "flux-tts"
+        ],
+        "pricing": {
+          "type": "tts",
+          "units": [
+            "per_1k_chars"
+          ]
+        },
+        "default_voice": "flux-sanne-nl",
+        "voice_id": "enum",
+        "voices": [
+          "flux-sanne-nl",
+          "flux-anouk-nl",
+          "flux-fleur-nl",
+          "flux-irene-nl",
+          "flux-monique-nl",
+          "flux-yvonne-nl",
+          "flux-bram-nl",
+          "flux-luuk-nl",
+          "flux-ruben-nl",
+          "flux-lotte-nl",
+          "flux-veerle-nl",
+          "flux-dirk-nl",
+          "flux-niels-nl"
+        ]
+      },
+      {
         "id": "mistral",
         "label": "Mistral (Voxtral TTS, EU)",
         "byok_secret": "mistral_secret_id",
@@ -3453,6 +3485,47 @@
             },
             "language": {
               "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "voice_id"
+          ]
+        },
+        {
+          "title": "Deepgram (Flux TTS, EU)",
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string",
+              "enum": [
+                "deepgram"
+              ]
+            },
+            "voice_id": {
+              "type": "string",
+              "enum": [
+                "flux-sanne-nl",
+                "flux-anouk-nl",
+                "flux-fleur-nl",
+                "flux-irene-nl",
+                "flux-monique-nl",
+                "flux-yvonne-nl",
+                "flux-bram-nl",
+                "flux-luuk-nl",
+                "flux-ruben-nl",
+                "flux-lotte-nl",
+                "flux-veerle-nl",
+                "flux-dirk-nl",
+                "flux-niels-nl"
+              ],
+              "default": "flux-sanne-nl"
+            },
+            "model": {
+              "type": "string",
+              "enum": [
+                "flux-tts"
+              ]
             }
           },
           "required": [
